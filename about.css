@@ -1,0 +1,362 @@
+:root {
+  --bg-dark: #0A0E0E;
+  --surface-dark: #14201D;
+  --surface-glass: rgba(18, 32, 28, 0.8);
+  --surface-card: #121816;
+  --border-subtle: #242B24;
+  --border-olive: #4D5140;
+  --accent-gold: #CFB784;
+  --text-light: #F1ECE1;
+  --text-muted: #A6ADA6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 80px;
+  padding: 0 24px;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(48, 58, 51, 0.4);
+}
+
+.header-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--text-light);
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 0 auto;
+  padding-right: 120px;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-light);
+}
+
+.nav-link.active {
+  background-color: rgba(77, 81, 64, 0.45);
+  border: 1px solid var(--border-olive);
+  color: var(--text-light);
+}
+
+.about-hero {
+  padding-top: 150px;
+  padding-bottom: 100px;
+  background-image: 
+    linear-gradient(to top, var(--bg-dark) 8%, rgba(10, 14, 14, 0.45) 55%, rgba(10, 14, 14, 0.65) 100%),
+    linear-gradient(to right, rgba(10, 14, 14, 0.85) 0%, rgba(10, 14, 14, 0.3) 50%, rgba(10, 14, 14, 0.85) 100%),
+    url('source/Гермиона.png');
+  background-size: cover;
+  background-position: center top;
+}
+
+.hero-header {
+  margin-bottom: 72px;
+}
+
+.page-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 20px;
+}
+
+.page-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.story-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.story-text {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.story-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 12px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.meta-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  color: var(--text-light);
+}
+
+/* --- Общие заголовки секций --- */
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+/* --- Секция 2: Актеры --- */
+.cast-section {
+  padding: 60px 0 90px;
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cast-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cast-photo {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+}
+
+.cast-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.cast-card:hover .cast-photo img {
+  transform: scale(1.03);
+}
+
+.cast-info {
+  padding: 24px;
+}
+
+.cast-role {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.cast-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.cast-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* --- Секция 3: Трое друзей --- */
+.trio-section {
+  padding: 50px 0 90px;
+}
+
+.trio-section .section-title {
+  margin-bottom: 32px;
+}
+
+.trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.trio-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 28px 24px;
+}
+
+.trio-trait {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.trio-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.trio-quote {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.books-section {
+  padding: 50px 0 110px;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+}
+
+.book-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.book-item img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.book-item:hover img {
+  transform: translateY(-5px);
+}
+
+.book-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--text-light);
+}
+
+.footer {
+  border-top: 1px solid rgba(48, 58, 51, 0.4);
+  padding: 40px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.footer-copy {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 960px) {
+  .nav { padding-right: 0; }
+  .story-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cast-grid, .trio-grid { grid-template-columns: 1fr; }
+  .books-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; height: auto; padding: 16px 0; gap: 12px; }
+  .about-hero { padding-top: 160px; }
+  .page-title { font-size: 46px; }
+  .books-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+}
